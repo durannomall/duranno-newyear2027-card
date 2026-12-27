@@ -33,6 +33,8 @@
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 #msgOut{font-family:"Nanum Myeongjo","Apple SD Gothic Neo",serif;font-weight:700;font-size:clamp(15px,4.3vw,19px);line-height:1.5;word-break:keep-all;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 #nameOut{margin-top:6px;font-size:clamp(13px,3.8vw,16px);text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.music-btn{position:absolute;top:12px;right:12px;z-index:4;border:1px solid rgba(255,255,255,.55);background:rgba(25,30,55,.42);color:#fff;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;backdrop-filter:blur(3px)}
+.music-btn.playing{background:rgba(246,196,83,.88);color:#2a2110}
 .watermark-link{position:absolute;right:0;bottom:0;width:34%;height:7%;z-index:3}
 .panel{margin-top:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px}
 .panel h1{font-size:19px;margin:0 0 6px}.panel p{margin:0 0 14px;color:#cfd6ea;font-size:13.5px;line-height:1.55}
@@ -61,6 +63,8 @@ button.primary,button.secondary,a.primary{border:0;border-radius:13px;padding:14
       <div id="msgOut">새해에도 주님의 은혜가 가득하시길 바랍니다</div>
       <div id="nameOut">— 이름 드림 —</div>
     </div>
+    <button class="music-btn" id="musicBtn" type="button" aria-pressed="false">♪ 음악 켜기</button>
+    <audio id="bgm" src="newyear2027-music.mp3" loop preload="none"></audio>
     <a class="watermark-link" href="https://mall.duranno.com" target="_blank" rel="noopener" aria-label="두란노몰로 이동"></a>
   </section>
 
@@ -124,6 +128,12 @@ async function download(){const img=$('cardImg');const c=document.createElement(
  x.font='32px sans-serif';x.fillText(n,W/2,by+bh-34);
  const a=document.createElement('a');a.download='newyear2027-card.png';a.href=c.toDataURL('image/png');a.click();toast('이미지를 저장했어요')}
 $('downloadBtn').addEventListener('click',download);$('downloadBtn2').addEventListener('click',download);
+
+// Background music (original instrumental composed for this card)
+const bgm=$('bgm'),musicBtn=$('musicBtn');let musicWanted=false;
+async function toggleMusic(force){try{if(bgm.paused||force===true){await bgm.play();musicWanted=true;musicBtn.textContent='♪ 음악 끄기';musicBtn.classList.add('playing');musicBtn.setAttribute('aria-pressed','true')}else{bgm.pause();musicWanted=false;musicBtn.textContent='♪ 음악 켜기';musicBtn.classList.remove('playing');musicBtn.setAttribute('aria-pressed','false')}}catch(e){toast('음악을 재생할 수 없어요')}}
+musicBtn.addEventListener('click',e=>{e.stopPropagation();toggleMusic()});
+document.addEventListener('pointerdown',function once(e){if(e.target!==musicBtn&&!musicWanted){toggleMusic(true)}document.removeEventListener('pointerdown',once)},{once:false});
 // Recipient mode
 try{const h=new URLSearchParams(location.hash.slice(1));const v=h.get('c');if(v){const d=decodeCard(v);render(String(d.m||'').slice(0,60),String(d.n||'').slice(0,12));$('createPanel').classList.add('hidden');$('receivePanel').classList.remove('hidden');document.title=(d.n?d.n+' 님이 보낸 ':'')+'새해 인사 카드'}}catch(e){}
 // Snow
