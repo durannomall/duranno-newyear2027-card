@@ -93,7 +93,7 @@ button.primary,button.secondary,a.primary{border:0;border-radius:13px;padding:14
     <h1>새해 인사가 도착했어요</h1>
     <p>말씀과 함께 따뜻한 새해 인사를 전합니다.</p>
     <div class="actions">
-      <a class="primary wide" href="https://mall.duranno.com/static-tools/newyear2027.html">나도 내 이름으로 보내기</a>
+      <a class="primary wide" id="makeOwnBtn" href="newyear2027.html">나도 내 이름으로 보내기</a>
       <button class="secondary wide" id="downloadBtn2" type="button">이미지 저장</button>
     </div>
   </section>
@@ -107,7 +107,7 @@ function encodeCard(m,n){const bytes=new TextEncoder().encode(JSON.stringify({m,
 function decodeCard(v){v=v.replace(/-/g,'+').replace(/_/g,'/');while(v.length%4)v+='=';const bin=atob(v);const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes))}
 function current(){return{m:$('msgIn').value.trim()||DEFAULT_MSG,n:$('nameIn').value.trim()}}
 function render(m,n){$('msgOut').textContent=m||DEFAULT_MSG;$('nameOut').textContent=n?('— '+n+' 드림 —'):'— 이름 드림 —'}
-function shareUrl(){const c=current();return location.origin+location.pathname+'?v=2#c='+encodeCard(c.m,c.n)}
+function shareUrl(){const c=current();return location.origin+location.pathname+'?v=3&c='+encodeCard(c.m,c.n)}
 function sync(){const c=current();render(c.m,c.n);$('msgCount').textContent=$('msgIn').value.length}
 $('msgIn').addEventListener('input',sync);$('nameIn').addEventListener('input',sync);
 document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{$('msgIn').value=b.textContent;sync()}));
@@ -135,7 +135,7 @@ async function toggleMusic(force){try{if(bgm.paused||force===true){await bgm.pla
 musicBtn.addEventListener('click',e=>{e.stopPropagation();toggleMusic()});
 document.addEventListener('pointerdown',function once(e){if(e.target!==musicBtn&&!musicWanted){toggleMusic(true)}document.removeEventListener('pointerdown',once)},{once:false});
 // Recipient mode
-try{const h=new URLSearchParams(location.hash.slice(1));const v=h.get('c');if(v){const d=decodeCard(v);render(String(d.m||'').slice(0,60),String(d.n||'').slice(0,12));$('createPanel').classList.add('hidden');$('receivePanel').classList.remove('hidden');document.title=(d.n?d.n+' 님이 보낸 ':'')+'새해 인사 카드'}}catch(e){}
+try{const q=new URLSearchParams(location.search);const h=new URLSearchParams(location.hash.slice(1));const v=q.get('c')||h.get('c');if(v){const d=decodeCard(v);render(String(d.m||'').slice(0,60),String(d.n||'').slice(0,12));$('createPanel').classList.add('hidden');$('receivePanel').classList.remove('hidden');document.title=(d.n?d.n+' 님이 보낸 ':'')+'새해 인사 카드'}}catch(e){}
 // Snow
 const cv=$('snow'),ctx=cv.getContext('2d');let flakes=[];for(let i=0;i<130;i++)flakes.push({x:Math.random()*480,y:Math.random()*853,r:Math.random()*2.3+.6,s:Math.random()*1.15+.35,p:Math.random()*6.28});
 (function draw(t){ctx.clearRect(0,0,480,853);ctx.fillStyle='rgba(255,255,255,.88)';for(const f of flakes){f.y+=f.s;f.x+=Math.sin(t/900+f.p)*.35;if(f.y>858){f.y=-5;f.x=Math.random()*480}ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.29);ctx.fill()}requestAnimationFrame(draw)})(0);
