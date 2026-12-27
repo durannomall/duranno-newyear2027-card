@@ -5,16 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>새해 인사 카드 | 두란노몰</title>
 <meta name="description" content="이사야 43:18-19 우리말성경 말씀과 함께 내 이름으로 새해 인사를 보내세요.">
-<link rel="canonical" href="https://mall.duranno.com/static-tools/newyear2027.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="새해 인사가 도착했어요">
 <meta property="og:description" content="이사야 43:18-19 우리말성경 말씀과 함께 전하는 새해 인사">
-<meta property="og:url" content="https://mall.duranno.com/static-tools/newyear2027.html">
-<meta property="og:image" content="https://mall.duranno.com/static-tools/newyear2027-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://durannomall.github.io/duranno-newyear2027-card/newyear2027-og.jpg">
+<meta property="og:image:secure_url" content="https://durannomall.github.io/duranno-newyear2027-card/newyear2027-og.jpg">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="이사야 43:18-19 우리말성경 말씀과 겨울 일출 풍경의 새해 인사 카드">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="새해 인사가 도착했어요">
+<meta name="twitter:description" content="이사야 43:18-19 우리말성경 말씀과 함께 전하는 새해 인사">
+<meta name="twitter:image" content="https://durannomall.github.io/duranno-newyear2027-card/newyear2027-og.jpg">
 <meta name="theme-color" content="#1d2440">
 <style>
 *{box-sizing:border-box}html,body{margin:0;padding:0;background:#141a30;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
@@ -99,7 +103,7 @@ function encodeCard(m,n){const bytes=new TextEncoder().encode(JSON.stringify({m,
 function decodeCard(v){v=v.replace(/-/g,'+').replace(/_/g,'/');while(v.length%4)v+='=';const bin=atob(v);const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes))}
 function current(){return{m:$('msgIn').value.trim()||DEFAULT_MSG,n:$('nameIn').value.trim()}}
 function render(m,n){$('msgOut').textContent=m||DEFAULT_MSG;$('nameOut').textContent=n?('— '+n+' 드림 —'):'— 이름 드림 —'}
-function shareUrl(){const c=current();return location.origin+location.pathname+'#c='+encodeCard(c.m,c.n)}
+function shareUrl(){const c=current();return location.origin+location.pathname+'?v=2#c='+encodeCard(c.m,c.n)}
 function sync(){const c=current();render(c.m,c.n);$('msgCount').textContent=$('msgIn').value.length}
 $('msgIn').addEventListener('input',sync);$('nameIn').addEventListener('input',sync);
 document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{$('msgIn').value=b.textContent;sync()}));
