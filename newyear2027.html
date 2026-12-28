@@ -76,7 +76,7 @@ button.primary,button.secondary,a.primary{border:0;border-radius:13px;padding:14
   <section class="panel" id="createPanel">
     <h1>내 이름으로 새해 인사 보내기</h1>
     <p>배경과 말씀을 고르고 메시지와 본인 이름을 넣으면 카드에 바로 반영돼요.</p>
-    <label>1. 배경 선택</label><div class="verse-chips" id="bgChips"><button type="button" class="verse-chip selected" data-bg="0">겨울 일출</button></div>
+    <label>1. 배경 선택</label><div class="verse-chips" id="bgChips"><button type="button" class="verse-chip selected" data-bg="0">겨울 일출</button><button type="button" class="verse-chip" data-bg="1">따뜻한 노을</button><button type="button" class="verse-chip" data-bg="2">푸른 새벽</button><button type="button" class="verse-chip" data-bg="3">눈꽃 밤</button></div>
     <label>2. 말씀 선택</label><div class="verse-chips" id="verseChips"><button type="button" class="verse-chip selected" data-verse="0">잠언 16:3</button><button type="button" class="verse-chip" data-verse="1">빌립보서 4:6</button><button type="button" class="verse-chip" data-verse="2">야고보서 1:5</button><button type="button" class="verse-chip" data-verse="3">시편 37:5</button><button type="button" class="verse-chip" data-verse="4">고린도후서 5:17</button><button type="button" class="verse-chip" data-verse="5">잠언 16:9</button><button type="button" class="verse-chip" data-verse="6">로마서 15:13</button><button type="button" class="verse-chip" data-verse="7">시편 20:4</button><button type="button" class="verse-chip" data-verse="8">민수기 6:24</button></div>
     <label for="msgIn">3. 메시지</label>
     <textarea id="msgIn" maxlength="60" rows="2" placeholder="새해에도 주님의 은혜가 가득하시길 바랍니다"></textarea>
@@ -111,13 +111,16 @@ const $=id=>document.getElementById(id);
 const VERSES=[{"r": "잠언 16:3", "t": "네가 하는 일을 여호와께 맡겨라. 그러면 네가 생각하는 것이 이루어질 것이다."}, {"r": "빌립보서 4:6", "t": "아무것도 염려하지 말고 오직 모든 일에 기도와 간구로 여러분이 구할 것을 하나님께 감사함으로 아뢰십시오."}, {"r": "야고보서 1:5", "t": "여러분 가운데 누구든지 지혜가 부족하면 모든 사람에게 후히 주시고 꾸짖지 않으시는 하나님께 구하십시오. 그러면 주실 것입니다."}, {"r": "시편 37:5", "t": "당신의 길을 여호와께 맡기십시오. 또 그분을 신뢰하십시오. 그러면 그분이 이루어 주실 것입니다."}, {"r": "고린도후서 5:17", "t": "그러므로 누구든지 그리스도 안에 있으면 새로운 피조물입니다. 옛것은 지나갔으니 보십시오. 새것이 됐습니다."}, {"r": "잠언 16:9", "t": "사람이 마음으로 자기 앞길을 계획한다 해도 그 걸음은 여호와께서 이끄신다."}, {"r": "로마서 15:13", "t": "이제 소망의 하나님께서 여러분의 믿음 생활 가운데 모든 기쁨과 평강을 충만하게 하셔서 성령의 능력으로 소망이 흘러넘치게 하시기를 빕니다."}, {"r": "시편 20:4", "t": "네 마음에 소망을 주시고 네 모든 계획을 이뤄 주시기를 바라노라."}, {"r": "민수기 6:24", "t": "여호와께서 네게 복을 주시고 너를 지키시기를 비노라."}];let verseIdx=0;
 function renderVerse(i){verseIdx=Math.max(0,Math.min(VERSES.length-1,i|0));$('verseRef').textContent=VERSES[verseIdx].r+' · 우리말성경';$('verseText').textContent=VERSES[verseIdx].t;document.querySelectorAll('.verse-chip').forEach((b,j)=>b.classList.toggle('selected',j===verseIdx))}
 document.querySelectorAll('.verse-chip').forEach(b=>b.addEventListener('click',()=>renderVerse(+b.dataset.verse)));
+const BG_FILTERS=["none", "sepia(.45) saturate(1.5) hue-rotate(-12deg) brightness(1.05)", "hue-rotate(28deg) saturate(1.25) brightness(.92)", "brightness(.72) saturate(.85) hue-rotate(18deg) contrast(1.08)"];let bgIdx=0;
+function renderBg(i){bgIdx=Math.max(0,Math.min(BG_FILTERS.length-1,i|0));$('cardImg').style.filter=BG_FILTERS[bgIdx];document.querySelectorAll('[data-bg]').forEach((b,j)=>b.classList.toggle('selected',j===bgIdx))}
+document.querySelectorAll('[data-bg]').forEach(b=>b.addEventListener('click',()=>renderBg(+b.dataset.bg)));
 const DEFAULT_MSG='새해에도 주님의 은혜가 가득하시길 바랍니다';
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2200)}
-function encodeCard(m,n,v){const bytes=new TextEncoder().encode(JSON.stringify({m,n,v}));let s='';bytes.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function encodeCard(m,n,v,b){const bytes=new TextEncoder().encode(JSON.stringify({m,n,v,b}));let s='';bytes.forEach(b=>s+=String.fromCharCode(b));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function decodeCard(v){v=v.replace(/-/g,'+').replace(/_/g,'/');while(v.length%4)v+='=';const bin=atob(v);const bytes=Uint8Array.from(bin,c=>c.charCodeAt(0));return JSON.parse(new TextDecoder().decode(bytes))}
 function current(){return{m:$('msgIn').value.trim()||DEFAULT_MSG,n:$('nameIn').value.trim()}}
 function render(m,n){$('msgOut').textContent=m||DEFAULT_MSG;$('nameOut').textContent=n?('— '+n+' 드림 —'):'— 이름 드림 —'}
-function shareUrl(){const c=current();return location.origin+location.pathname+'?v=3&c='+encodeCard(c.m,c.n,verseIdx)}
+function shareUrl(){const c=current();return location.origin+location.pathname+'?v=3&c='+encodeCard(c.m,c.n,verseIdx,bgIdx)}
 function sync(){const c=current();render(c.m,c.n);$('msgCount').textContent=$('msgIn').value.length}
 $('msgIn').addEventListener('input',sync);$('nameIn').addEventListener('input',sync);
 document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{$('msgIn').value=b.textContent;sync()}));
@@ -148,7 +151,7 @@ async function toggleMusic(force){try{if(bgm.paused||force===true){await bgm.pla
 musicBtn.addEventListener('click',e=>{e.stopPropagation();toggleMusic()});
 document.addEventListener('pointerdown',function once(e){if(e.target!==musicBtn&&!musicWanted){toggleMusic(true)}document.removeEventListener('pointerdown',once)},{once:false});
 // Recipient mode
-try{const q=new URLSearchParams(location.search);const h=new URLSearchParams(location.hash.slice(1));const v=q.get('c')||h.get('c');if(v){const d=decodeCard(v);$('msgIn').value=String(d.m||'').slice(0,60);$('nameIn').value=String(d.n||'').slice(0,12);render($('msgIn').value,$('nameIn').value);renderVerse(d.v||0);$('createPanel').classList.add('hidden');$('receivePanel').classList.remove('hidden');document.title=(d.n?d.n+' 님이 보낸 ':'')+'새해 인사 카드'}}catch(e){}
+try{const q=new URLSearchParams(location.search);const h=new URLSearchParams(location.hash.slice(1));const v=q.get('c')||h.get('c');if(v){const d=decodeCard(v);$('msgIn').value=String(d.m||'').slice(0,60);$('nameIn').value=String(d.n||'').slice(0,12);render($('msgIn').value,$('nameIn').value);renderVerse(d.v||0);renderBg(d.b||0);$('createPanel').classList.add('hidden');$('receivePanel').classList.remove('hidden');document.title=(d.n?d.n+' 님이 보낸 ':'')+'새해 인사 카드'}}catch(e){}
 // Snow
 const cv=$('snow'),ctx=cv.getContext('2d');let flakes=[];for(let i=0;i<130;i++)flakes.push({x:Math.random()*480,y:Math.random()*853,r:Math.random()*2.3+.6,s:Math.random()*1.15+.35,p:Math.random()*6.28});
 (function draw(t){ctx.clearRect(0,0,480,853);ctx.fillStyle='rgba(255,255,255,.88)';for(const f of flakes){f.y+=f.s;f.x+=Math.sin(t/900+f.p)*.35;if(f.y>858){f.y=-5;f.x=Math.random()*480}ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.29);ctx.fill()}requestAnimationFrame(draw)})(0);
