@@ -32,7 +32,7 @@
 @keyframes pulse{0%,100%{opacity:.45;transform:translate(-50%,-50%) scale(.96)}50%{opacity:.9;transform:translate(-50%,-50%) scale(1.05)}}
 .personal{position:absolute;left:7%;right:7%;bottom:7.4%;padding:13px 15px 12px;text-align:center;color:#fff8eb;background:rgba(35,28,55,.48);border:1px solid rgba(255,255,255,.38);border-radius:16px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:rise 1.4s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-#msgOut{font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:700;font-size:clamp(15px,4.3vw,19px);line-height:1.5;word-break:keep-all;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+#msgOut{white-space:pre-line;font-family:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo",sans-serif;font-weight:700;font-size:clamp(15px,4.3vw,19px);line-height:1.5;word-break:keep-all;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 #nameOut{margin-top:6px;font-size:clamp(13px,3.8vw,16px);text-shadow:0 1px 8px rgba(0,0,0,.35)}
 .music-btn{position:absolute;top:12px;right:12px;z-index:4;border:1px solid rgba(255,255,255,.55);background:rgba(25,30,55,.42);color:#fff;border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;backdrop-filter:blur(3px)}
 .music-btn.playing{background:rgba(246,196,83,.88);color:#2a2110}
@@ -80,10 +80,9 @@ button.primary,button.secondary,a.primary{border:0;border-radius:13px;padding:14
 
   <section class="panel" id="createPanel">
     <h1>내 이름으로 새해 인사 보내기</h1>
-    <p>배경과 말씀을 고르고 메시지와 본인 이름을 넣으면 카드에 바로 반영돼요.</p>
-    <label>1. 배경 선택</label><div class="verse-chips" id="bgChips"><button type="button" class="verse-chip selected" data-bg="0">겨울 일출</button><button type="button" class="verse-chip" data-bg="1">따뜻한 노을</button><button type="button" class="verse-chip" data-bg="2">푸른 새벽</button><button type="button" class="verse-chip" data-bg="3">눈꽃 밤</button></div>
-    <label>2. 말씀 선택</label><div class="verse-chips" id="verseChips"><button type="button" class="verse-chip selected" data-verse="0">잠언 16:3</button><button type="button" class="verse-chip" data-verse="1">빌립보서 4:6</button><button type="button" class="verse-chip" data-verse="2">야고보서 1:5</button><button type="button" class="verse-chip" data-verse="3">시편 37:5</button><button type="button" class="verse-chip" data-verse="4">고린도후서 5:17</button><button type="button" class="verse-chip" data-verse="5">잠언 16:9</button><button type="button" class="verse-chip" data-verse="6">로마서 15:13</button><button type="button" class="verse-chip" data-verse="7">시편 20:4</button><button type="button" class="verse-chip" data-verse="8">민수기 6:24</button></div>
-    <label for="msgIn">3. 메시지</label>
+    <p>말씀을 고르고 메시지와 본인 이름을 넣으면 카드에 바로 반영돼요. 메시지에서 엔터를 치면 줄바꿈도 반영돼요.</p>
+    <label>1. 말씀 선택</label><div class="verse-chips" id="verseChips"><button type="button" class="verse-chip selected" data-verse="0">잠언 16:3</button><button type="button" class="verse-chip" data-verse="1">빌립보서 4:6</button><button type="button" class="verse-chip" data-verse="2">야고보서 1:5</button><button type="button" class="verse-chip" data-verse="3">시편 37:5</button><button type="button" class="verse-chip" data-verse="4">고린도후서 5:17</button><button type="button" class="verse-chip" data-verse="5">잠언 16:9</button><button type="button" class="verse-chip" data-verse="6">로마서 15:13</button><button type="button" class="verse-chip" data-verse="7">시편 20:4</button><button type="button" class="verse-chip" data-verse="8">민수기 6:24</button></div>
+    <label for="msgIn">2. 메시지 작성</label>
     <textarea id="msgIn" maxlength="60" rows="2" placeholder="새해에도 주님의 은혜가 가득하시길 바랍니다"></textarea>
     <div class="count"><span id="msgCount">0</span>/60</div>
     <div class="chips">
@@ -163,9 +162,9 @@ async function download(){const img=$('cardImg');const c=document.createElement(
  x.textAlign='center';x.fillStyle='#f6c453';x.font='700 34px sans-serif';x.fillText(VERSES[verseIdx].r+' · 우리말성경',W/2,110);
  x.fillStyle='#fff8eb';x.font='400 46px "Pretendard Variable",Pretendard,sans-serif';VERSES[verseIdx].t.split('\n').slice(0,6).forEach((l,i)=>x.fillText(l,W/2,185+i*68));
  x.fillStyle='rgba(35,28,55,.48)';x.strokeStyle='rgba(255,255,255,.38)';x.lineWidth=2;
- const bx=W*.07,bw=W*.86,by=H*.795,bh=H*.115;x.beginPath();x.roundRect(bx,by,bw,bh,28);x.fill();x.stroke();
+ const msgLines=m.split('\n').flatMap(l=>wrapText(x,l,W*.86-70));const bh=Math.max(H*.115,msgLines.length*48+96);const bx=W*.07,bw=W*.86,by=H*.91-bh;x.beginPath();x.roundRect(bx,by,bw,bh,28);x.fill();x.stroke();
  x.fillStyle='#fff8eb';x.textAlign='center';x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=8;
- x.font='700 38px "Pretendard Variable",Pretendard,sans-serif';const lines=wrapText(x,m,bw-70).slice(0,2);lines.forEach((l,i)=>x.fillText(l,W/2,by+58+i*48));
+ x.font='700 38px "Pretendard Variable",Pretendard,sans-serif';msgLines.forEach((l,i)=>x.fillText(l,W/2,by+58+i*48));
  x.font='32px sans-serif';x.fillText(n,W/2,by+bh-34);
  const a=document.createElement('a');a.download='newyear2027-card.png';a.href=c.toDataURL('image/png');a.click();toast('이미지를 저장했어요')}
 $('downloadBtn').addEventListener('click',download);$('downloadBtn2').addEventListener('click',download);
