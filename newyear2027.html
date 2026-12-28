@@ -75,9 +75,10 @@ button.primary,button.secondary,a.primary{border:0;border-radius:13px;padding:14
 
   <section class="panel" id="createPanel">
     <h1>내 이름으로 새해 인사 보내기</h1>
-    <p>말씀을 고르고 메시지와 본인 이름을 넣으면 카드에 바로 반영돼요.</p>
-    <label>말씀 선택</label><div class="verse-chips" id="verseChips"><button type="button" class="verse-chip selected" data-verse="0">잠언 16:3</button><button type="button" class="verse-chip" data-verse="1">빌립보서 4:6</button><button type="button" class="verse-chip" data-verse="2">야고보서 1:5</button><button type="button" class="verse-chip" data-verse="3">시편 37:5</button><button type="button" class="verse-chip" data-verse="4">고린도후서 5:17</button><button type="button" class="verse-chip" data-verse="5">잠언 16:9</button><button type="button" class="verse-chip" data-verse="6">로마서 15:13</button><button type="button" class="verse-chip" data-verse="7">시편 20:4</button><button type="button" class="verse-chip" data-verse="8">민수기 6:24</button></div>
-    <label for="msgIn">메시지</label>
+    <p>배경과 말씀을 고르고 메시지와 본인 이름을 넣으면 카드에 바로 반영돼요.</p>
+    <label>1. 배경 선택</label><div class="verse-chips" id="bgChips"><button type="button" class="verse-chip selected" data-bg="0">겨울 일출</button></div>
+    <label>2. 말씀 선택</label><div class="verse-chips" id="verseChips"><button type="button" class="verse-chip selected" data-verse="0">잠언 16:3</button><button type="button" class="verse-chip" data-verse="1">빌립보서 4:6</button><button type="button" class="verse-chip" data-verse="2">야고보서 1:5</button><button type="button" class="verse-chip" data-verse="3">시편 37:5</button><button type="button" class="verse-chip" data-verse="4">고린도후서 5:17</button><button type="button" class="verse-chip" data-verse="5">잠언 16:9</button><button type="button" class="verse-chip" data-verse="6">로마서 15:13</button><button type="button" class="verse-chip" data-verse="7">시편 20:4</button><button type="button" class="verse-chip" data-verse="8">민수기 6:24</button></div>
+    <label for="msgIn">3. 메시지</label>
     <textarea id="msgIn" maxlength="60" rows="2" placeholder="새해에도 주님의 은혜가 가득하시길 바랍니다"></textarea>
     <div class="count"><span id="msgCount">0</span>/60</div>
     <div class="chips">
@@ -85,7 +86,7 @@ button.primary,button.secondary,a.primary{border:0;border-radius:13px;padding:14
       <button type="button" class="chip">주님의 은혜가 가득한 한 해 되세요</button>
       <button type="button" class="chip">새 일을 행하시는 하나님을 기대합니다</button>
     </div>
-    <label for="nameIn">본인 이름</label>
+    <label for="nameIn">이름</label>
     <input id="nameIn" maxlength="12" autocomplete="name" placeholder="이름을 입력하세요">
     <div class="actions">
       <button class="primary wide" id="shareBtn" type="button">카드 링크 공유하기</button>
