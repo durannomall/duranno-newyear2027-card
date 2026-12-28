@@ -178,8 +178,8 @@ document.addEventListener('pointerdown',function once(e){if(e.target!==musicBtn&
 // Recipient mode
 try{const q=new URLSearchParams(location.search);const h=new URLSearchParams(location.hash.slice(1));const v=q.get('c')||h.get('c');if(v){const d=decodeCard(v);$('msgIn').value=String(d.m||'').slice(0,60);$('nameIn').value=String(d.n||'').slice(0,12);render($('msgIn').value,$('nameIn').value);renderVerse(d.v||0);renderBg(d.b||0);$('createPanel').classList.add('hidden');$('receivePanel').classList.remove('hidden');document.title=(d.n?d.n+' 님이 보낸 ':'')+'새해 인사 카드'}}catch(e){}
 // Snow
-const cv=$('snow'),ctx=cv.getContext('2d');let flakes=[];for(let i=0;i<170;i++)flakes.push({x:Math.random()*480,y:Math.random()*853,r:Math.random()*3.2+1,s:Math.random()*1.15+.35,p:Math.random()*6.28});
-(function draw(t){ctx.clearRect(0,0,480,853);ctx.fillStyle='rgba(255,255,255,.95)';for(const f of flakes){f.y+=f.s;f.x+=Math.sin(t/900+f.p)*.35;if(f.y>858){f.y=-5;f.x=Math.random()*480}ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.29);ctx.fill()}requestAnimationFrame(draw)})(0);
+const cv=$('snow'),ctx=cv.getContext('2d');let flakes=[];for(let i=0;i<170;i++)flakes.push({x:Math.random()*480,y:Math.random()*853,r:Math.random()*3.8+1.4,s:Math.random()*1.15+.35,p:Math.random()*6.28});
+(function draw(t){ctx.clearRect(0,0,480,853);ctx.fillStyle='rgba(255,255,255,.98)';ctx.shadowColor='rgba(90,120,170,.75)';ctx.shadowBlur=5;for(const f of flakes){f.y+=f.s;f.x+=Math.sin(t/900+f.p)*.35;if(f.y>858){f.y=-5;f.x=Math.random()*480}ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.29);ctx.fill()}requestAnimationFrame(draw)})(0);
 sync();
 </script>
 </body>
